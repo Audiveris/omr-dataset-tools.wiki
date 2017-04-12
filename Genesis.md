@@ -59,5 +59,5 @@ image deterioration, extract the corresponding symbol sub-images, then define an
 convolutional neural network on this data.   
 See the [presentation][2] made about early hack results.
 
-[1]: https://github.com/Audiveris/docs/blob/master/images/presentations/AudiverisSalzburg2017.pdf
-[2]: https://github.com/Audiveris/docs/blob/master/images/presentations/AudiverisSalzburg2017Hack.pdf
+[1]: https://github.com/Audiveris/docs/blob/master/presentations/AudiverisSalzburg2017.pdf
+[2]: https://github.com/Audiveris/docs/blob/master/presentations/AudiverisSalzburg2017Hack.pdf
