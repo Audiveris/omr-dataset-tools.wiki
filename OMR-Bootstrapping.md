@@ -1,6 +1,3 @@
-___
-
-# OMR bootstrapping
 
 To get beyond the synthetic and the deteriorated-synthetic score images, we can think of a smart
 use of Audiveris OMR.

@@ -1,6 +1,3 @@
-___
-
-# Symbols Contexts
 
 Starting with the annotated score images, we extracted the so-called "full-context" sub-image for
 each symbol.

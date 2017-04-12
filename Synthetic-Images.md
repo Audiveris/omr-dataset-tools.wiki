@@ -1,6 +1,3 @@
-___
-
-# Synthetic Images
 
 MuseScore handles numerous scores under their symbolic format and can thus provide most of the 
 information needed by the OMR dataset:

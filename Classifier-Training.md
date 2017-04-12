@@ -1,6 +1,3 @@
-___
-
-# Classifier Training
 
 Without further investigation, we decided to use a Convolutional Neural Network (CNN) very similar
 to the one in use within Audiveris V5.

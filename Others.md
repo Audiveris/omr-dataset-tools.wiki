@@ -1,6 +1,3 @@
-___
-
-# Other sources for OMR dataset
 
 This section is more like a place-holder for not-yet-described approaches in building the dataset.
 

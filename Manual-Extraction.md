@@ -1,6 +1,3 @@
-___
-
-# Manual extraction
 
 This approach is listed here for the sake of completeness.
 

@@ -1,6 +1,3 @@
-___
-
-# Image Deterioration
 
 The purpose is to start from a "synthetic" score image and deteriorate it so as to reproduce the 
 defects that are most often encountered in scanned sheets of music.

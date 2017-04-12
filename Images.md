@@ -1,6 +1,3 @@
-___
-
-# ".png" Image file
 
 The image of a sheet of music is recorded as an image file:
 
