@@ -1,0 +1,37 @@
+
+## AP: License
+
+Decide on the open source license for this Github omr-dataset repository. 
+
+I initially set it to LGPL, but I think that Apache or BSD could be chosen as well since we target
+the largest possible use, both from open source and commercial projects.
+
+Who: all
+
+## AP: Shape list
+
+Agree on a comprehensive list of shape names and on their precise meaning.
+Add graphical examples whenever possible.
+
+Who: all
+
+## AP: Deterioration tools
+
+Add the tools used for image deterioration (noise, distortion, etc) into this Github project.
+
+Java-based tools would be preferable, but well documented Python software would be OK too.
+
+Who: Sanu
+
+## AP: Sub-image extraction
+
+Handle the cases where the sub-images contours go beyond the limits of the score image.
+Certainly by adding white pixels.
+
+Who: Hervé
+
+## AP: ZHAW Deep Score
+
+Document the current content and the building of the training set built at ZHAW.
+
+Who: ZHAW (Lukas?)

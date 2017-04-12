@@ -6,13 +6,12 @@
 
 * [[Main Components]]
 * [[Images]]
-* [[Symbols]]
+* [[Annotations]]
 
-**Production**
+**Data Production**
 
 * [[Manual Extraction]]
 * [[Synthetic Images]]
-* [[Font Variation]]
 * [[Image Deterioration]]
 * [[OMR Bootstrapping]]
 * [[Others]]

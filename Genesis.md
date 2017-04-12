@@ -39,9 +39,9 @@ train a classifier with very good results reported at symbol level.
 
 ## Salzburg Classical Music Hackday
 
-On April 8-9 2017 in Salzburg, within the Classical Music HackDay, a hack was proposed by Audiveris
-and MuseScore to set up an OMR dataset from synthetic score images generated from MuseScore 
-symbolic data.
+On April 8-9 2017 in Salzburg, within the [Classical Music HackDay][3], a hack was proposed by 
+Audiveris and MuseScore to set up an OMR dataset from synthetic score images generated from 
+MuseScore symbolic data.
 
 MuseScore has thousands and thousands of scores in symbolic format, from which score images can
 easily be drawn with precise knowledge about every symbol shape and location.
@@ -52,8 +52,8 @@ usefully tested for OMR classifier training. So we did it.
 See the [presentation][1] made about Audiveris and hack proposal with MuseScore.
 
 Time was awfully limited, but Sanu Pulimootil (from Bavarian State Library) volunteered to take over
-the production of deteriorated images, and we could go through all the needed steps to exercise the
-framework on a toy set of symbols.
+the production of deteriorated images, and finally we could go through all the needed steps to 
+exercise the framework on a toy set of symbols.
 We did produce some score images annotated with symbol information, try various means of
 image deterioration, extract the corresponding symbol sub-images, then define and train a 
 convolutional neural network on this data.   
@@ -61,3 +61,4 @@ See the [presentation][2] made about early hack results.
 
 [1]: https://github.com/Audiveris/docs/blob/master/presentations/AudiverisSalzburg2017.pdf
 [2]: https://github.com/Audiveris/docs/blob/master/presentations/AudiverisSalzburg2017Hack.pdf
+[3]: http://classicalmusichackday.org/
