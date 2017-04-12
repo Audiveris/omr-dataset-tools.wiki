@@ -1,6 +1,6 @@
 ___
 
-#".xml" annotations file
+# ".xml" Annotations file
 
 This file accompanies the image file to provide the related annotations: 
 
