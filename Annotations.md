@@ -56,6 +56,10 @@ with a version number to cope with evolutions.
 letter. For the hack we had a mix (museScore, spatium, size, bbox on one
 hand and Page, Symbol on the other hand). Should we use camel-shaped names?
 
+* Bounding box values (x, y, w, h) use integer values. Perhaps, as Werner suggested initially :-(,
+we should rather use float values to cope with the potential need to rescale an image
+(and of course the boxes as well).
+
 ## List of Shapes
 
 Here below is the list of shape names as used during the hack, sorted by alphabetical order,
