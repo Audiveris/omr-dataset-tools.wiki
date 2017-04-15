@@ -39,7 +39,8 @@ Who: ZHAW (Lukas?)
 ## AP: Handling None shape
 
 So far, there is no "None" shape within the initial set of annotations. 
-Such samples will be needed to real classifier training.
-We have to find a way to generate some of them.
+Such samples will be needed for real classifier training.
+We have to find a way to generate some of them 
+(perhaps by selecting image areas not covered by any symbol?)
 
-Who: Hervé
+Who: Hervé / Werner?
