@@ -59,15 +59,16 @@ hand and Page, Symbol on the other hand). Should we use camel-shaped names?
 * Bounding box values (x, y, w, h) use integer values. Perhaps, as Werner suggested initially :-(,
 we should rather use float values to cope with the potential need to rescale an image
 (and of course the boxes as well).
+This would also keep precise bounding boxes coordinates when initial clean images are distorted.
 
 ## List of Shapes
 
 Here below is the list of shape names as used during the hack, sorted by alphabetical order,
-except for the very first name ("None" to indicate a non-valid symbol).
+except for the very first name ("None" to indicate no valid symbol).
 
 For each shape name, the related Audiveris Shape item is given within parentheses.
 
-    None(Shape.CLUTTER),                                                                                                                                                                                                                                                                            None(Shape.CLUTTER),
+    None(Shape.CLUTTER),                                                                                                                                                                                                                                                                            
     ClefF(Shape.F_CLEF),
     ClefFSmall(Shape.F_CLEF_SMALL),
     ClefG(Shape.G_CLEF),
