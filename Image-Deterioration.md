@@ -21,3 +21,7 @@ impacted by:
     * Tangential distortion
 
 \[@Sanu: Please feel free to modify / augment this section!\]
+
+We could also try the use of morphological [closing][1] operation to mimic the fact that very close objects can get artificially "connected" by black pixels.
+
+[1]: https://en.wikipedia.org/wiki/Closing_(morphology)
