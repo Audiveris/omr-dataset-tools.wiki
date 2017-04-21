@@ -1,8 +1,10 @@
 
 This file accompanies the image file to provide the related annotations: 
 
-* interline value (the normalized value)
+* source of informations
+* sheet image file path
 * sheet dimension (width and height in pixels)
+* interline value (the normalized value)
 * list of referenced symbols
     * shape: see the list of possible shape names
     * bounding box: a rectangle definition of (x, y, w, h) values where the origin is the top-left 
@@ -40,6 +42,9 @@ annotations file.
     ...
     ...
     ...
+  <Symbol shape="NoteDot">
+    <bbox x="178" y="239" w="5" h="5"/>
+  </Symbol>
 </museScore>
 ```
 
@@ -52,14 +57,57 @@ Suggested modifications:
 * Root element name must be changed from "museScore" for something like "Annotations", together
 with a version number to cope with evolutions.
 
-* Element names should consistently start all with an uppercase letter or all with a lowercase 
-letter. For the hack we had a mix (museScore, spatium, size, bbox on one
-hand and Page, Symbol on the other hand). Should we use camel-shaped names?
+* We can add an element named "Source" to convey the origin of information
+(for example: Musescore 2.06)
+
+* In "Page" element, we could add an "Image" element to point to the related image file.
+This could be a simple file name or something more complex like a URL.
+
+* Element names should consistently start with an uppercase letter and use camel-shaped names.
+Attribute names should be lowercase only, with dashes if needed.   
+For the hack we had a mix (museScore, spatium, size, bbox on one hand and Page, Symbol on the other
+hand). 
 
 * Bounding box values (x, y, w, h) use integer values. Perhaps, as Werner suggested initially :-(,
 we should rather use float values to cope with the potential need to rescale an image
 (and of course the boxes as well).
 This would also keep precise bounding boxes coordinates when initial clean images are distorted.
+
+Below is the proposed modified version of the hack example above:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<Annotations version="1.0">
+  <Source>MuseScore 2.06</Source>
+  <Page>
+    <Image>mops-1.png</Image>
+    <Size w="1191" h="1683"/>
+  </Page>
+  <Spatium>10</Spatium>
+  <Symbol shape="Sharp">
+    <BoundingBox x="264.0" y="227.0" w="11.0" h="30.0"/>
+  </Symbol>
+  <Symbol shape="Flat">
+    <BoundingBox x="227.0" y="213.0" w="9.0" h="25.0"/>
+  </Symbol>
+  <Symbol shape="Natural">
+    <BoundingBox x="199.0" y="216.0" w="7.0" h="31.0"/>
+  </Symbol>
+  <Symbol shape="Stem">
+    <BoundingBox x="901.0" y="243.0" w="1.0" h="57.0"/>
+  </Symbol>
+  <Symbol shape="Stem">
+    <BoundingBox x="845.0" y="243.0" w="1.0" h="32.0"/>
+  </Symbol>
+    ...
+    ...
+    ...
+  <Symbol shape="AugmentationDot">
+    <BoundingBox x="178.0" y="239.0" w="5.0" h="5.0"/>
+  </Symbol>
+</Annotations>
+```
+
 
 ## List of Shapes
 
@@ -67,6 +115,7 @@ Here below is the proposed list of shape names, rather sorted by alphabetical or
 except for the very first name ("None" to indicate no valid symbol).
 
 ```java
+
     package org.omrdataset;
 
     /**
