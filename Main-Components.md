@@ -6,8 +6,10 @@ To manage the information of one sheet of music, say `FooBar`,  we simply use a 
 * `FooBar.png` for the image itself
 * `FooBar.xml` for the image annotations
 
-Should a sheet exhibit two families of staves, each with a specific scale, then two pairs 
-(.png & .xml) should be produced. See the [Images] section.
+~~Should a sheet exhibit two families of staves, each with a specific scale, then two pairs 
+(.png & .xml) should be produced. See the [Images] section.~~  
+We now propose that a single `xml` file covers **all** symbols in the music sheet, even if several 
+families of staves, each with a specific scale, appear within the sheet.
 
 A collection of unique sheets are addressed by a collection of unique file names, with no further 
 structuring.

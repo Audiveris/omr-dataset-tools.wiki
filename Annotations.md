@@ -11,9 +11,9 @@ This file accompanies the image file to provide the related annotations:
 corner, with positive x's going to the right and positive y's going to the bottom. 
 Symbol bounding box origin (x,y) is defined with respect to sheet origin.
 
-NOTA: all symbol annotations listed here refer to staves with the normalized interline value.
+~~NOTA: all symbol annotations listed here refer to staves with the normalized interline value.
 Symbols which refer to staves with a different interline value should be contained in a different 
-annotations file.
+annotations file.~~
 
 ## Example used during hack
 
@@ -60,18 +60,22 @@ with a version number to cope with evolutions.
 * We can add an element named "Source" to convey the origin of information
 (for example: Musescore 2.06)
 
-* In "Page" element, we could add an "Image" element to point to the related image file.
-This could be a simple file name or something more complex like a URL.
+* In "Page" element, we can add an "Image" element to point to the related image file.
+This can be a simple file name or something more complex like a URL.
+This also allows to point to almost any image file, regardless of its location, format & extension.
 
 * Element names should consistently start with an uppercase letter and use camel-shaped names.
 Attribute names should be lowercase only, with dashes if needed.   
 For the hack we had a mix (museScore, spatium, size, bbox on one hand and Page, Symbol on the other
 hand). 
 
-* Bounding box values (x, y, w, h) use integer values. Perhaps, as Werner suggested initially :-(,
+* Bounding box values (x, y, w, h) use integer values. As Werner suggested initially :-(,
 we should rather use float values to cope with the potential need to rescale an image
 (and of course the boxes as well).
 This would also keep precise bounding boxes coordinates when initial clean images are distorted.
+
+* To address the case of a page with several heights of staff, we can gather the `Symbol` elements
+under the umbrella of a `Symbols` element with a `spatium` attribute.
 
 Below is the proposed modified version of the hack example above:
 
@@ -79,32 +83,43 @@ Below is the proposed modified version of the hack example above:
 <?xml version="1.0" encoding="UTF-8"?>
 <Annotations version="1.0">
   <Source>MuseScore 2.06</Source>
+
   <Page>
     <Image>mops-1.png</Image>
     <Size w="1191" h="1683"/>
   </Page>
-  <Spatium>10</Spatium>
-  <Symbol shape="Sharp">
-    <BoundingBox x="264.0" y="227.0" w="11.0" h="30.0"/>
-  </Symbol>
-  <Symbol shape="Flat">
-    <BoundingBox x="227.0" y="213.0" w="9.0" h="25.0"/>
-  </Symbol>
-  <Symbol shape="Natural">
-    <BoundingBox x="199.0" y="216.0" w="7.0" h="31.0"/>
-  </Symbol>
-  <Symbol shape="Stem">
-    <BoundingBox x="901.0" y="243.0" w="1.0" h="57.0"/>
-  </Symbol>
-  <Symbol shape="Stem">
-    <BoundingBox x="845.0" y="243.0" w="1.0" h="32.0"/>
-  </Symbol>
-    ...
-    ...
-    ...
-  <Symbol shape="AugmentationDot">
-    <BoundingBox x="178.0" y="239.0" w="5.0" h="5.0"/>
-  </Symbol>
+
+  <!-- Symbols for this spatium value -->
+  <Symbols spatium="10">
+    <Symbol shape="Sharp">
+      <BoundingBox x="264.0" y="227.0" w="11.0" h="30.0"/>
+    </Symbol>
+    <Symbol shape="Flat">
+      <BoundingBox x="227.0" y="213.0" w="9.0" h="25.0"/>
+    </Symbol>
+    <Symbol shape="Natural">
+      <BoundingBox x="199.0" y="216.0" w="7.0" h="31.0"/>
+    </Symbol>
+    <Symbol shape="Stem">
+      <BoundingBox x="901.0" y="243.0" w="1.0" h="57.0"/>
+    </Symbol>
+    <Symbol shape="Stem">
+      <BoundingBox x="845.0" y="243.0" w="1.0" h="32.0"/>
+    </Symbol>
+      ...
+      ...
+      ...
+    <Symbol shape="AugmentationDot">
+      <BoundingBox x="178.0" y="239.0" w="5.0" h="5.0"/>
+    </Symbol>
+  </Symbols>
+
+  <!-- Symbols for another spatium value -->
+  <Symbols spatium="15">    
+      ...
+      ...
+      ...
+  </Symbols>
 </Annotations>
 ```
 
