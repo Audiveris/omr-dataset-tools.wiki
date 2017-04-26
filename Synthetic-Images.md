@@ -24,7 +24,7 @@ Internet.
 For example, we identified the case of a repeat sign (the right repeat sign consists in two
 vertical dots, followed by a thin barline and a thick barline). 
 However, in the case of two-staff parts, MuseScore draws a part-high glyph with embraces the two
-staves, will thus 4 repeat dots, etc.
+staves, with thus 4 repeat dots, etc.
 The bounding box of this glyph cannot be used as a symbol box, since it is much higher than the 
 typical context window of the symbol classifier.
 Some additional computation is needed on MuseScore side in this case. 
