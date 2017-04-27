@@ -17,18 +17,18 @@ Who: all
 
 ## AP: Deterioration tools
 
-Add the tools used for image deterioration (noise, distortion, etc) into this Github project.
+~~Add the tools used for image deterioration (noise, distortion, etc) into this Github project.
 
 Java-based tools would be preferable, but well documented Python software would be OK too.
 
-Who: Sanu
+Who: Sanu~~
 
-## AP: Sub-image extraction
+~~## AP: Sub-image extraction
 
 Handle the cases where the sub-images contours go beyond the limits of the score image.
 Certainly by adding white pixels.
 
-Who: Hervé
+Who: Hervé~~
 
 ## AP: ZHAW Deep Score
 
@@ -36,11 +36,11 @@ Document the current content and the building of the training set built at ZHAW.
 
 Who: ZHAW (Lukas?)
 
-## AP: Handling None shape
+~~## AP: Handling None shape
 
 So far, there is no "None" shape within the initial set of annotations. 
 Such samples will be needed for real classifier training.
 We have to find a way to generate some of them 
 (perhaps by selecting image areas not covered by any valid symbol?)
 
-Who: Hervé / Werner?
+Who: Hervé / Werner?~~
