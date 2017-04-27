@@ -1,3 +1,4 @@
+**_NOTA: this action list will soon be migrated to the "Issues" tab_**
 
 ## AP: License
 
