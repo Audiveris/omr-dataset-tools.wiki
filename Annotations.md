@@ -74,8 +74,7 @@ we should rather use float values to cope with the potential need to rescale an 
 (and of course the boxes as well).
 This would also keep precise bounding boxes coordinates when initial clean images are distorted.
 
-* To address the case of a page with several heights of staff, we can gather the `Symbol` elements
-under the umbrella of a `Symbols` element with a `spatium` attribute.
+* To address the case of a page with several heights of staff, we add a interline attribute.
 
 Below is the proposed modified version of the hack example above:
 
@@ -90,36 +89,27 @@ Below is the proposed modified version of the hack example above:
   </Page>
 
   <!-- Symbols for this spatium value -->
-  <Symbols spatium="10">
-    <Symbol shape="Sharp">
+    <Symbol shape="Sharp" interline="10">
       <BoundingBox x="264.0" y="227.0" w="11.0" h="30.0"/>
     </Symbol>
-    <Symbol shape="Flat">
+    <Symbol shape="Flat" interline="10">
       <BoundingBox x="227.0" y="213.0" w="9.0" h="25.0"/>
     </Symbol>
-    <Symbol shape="Natural">
+    <Symbol shape="Natural" interline="10">
       <BoundingBox x="199.0" y="216.0" w="7.0" h="31.0"/>
     </Symbol>
-    <Symbol shape="Stem">
+    <Symbol shape="Stem" interline="10" >
       <BoundingBox x="901.0" y="243.0" w="1.0" h="57.0"/>
     </Symbol>
-    <Symbol shape="Stem">
+    <Symbol shape="Stem" interline="15">
       <BoundingBox x="845.0" y="243.0" w="1.0" h="32.0"/>
     </Symbol>
       ...
       ...
       ...
-    <Symbol shape="AugmentationDot">
+    <Symbol shape="AugmentationDot" interline="15">
       <BoundingBox x="178.0" y="239.0" w="5.0" h="5.0"/>
     </Symbol>
-  </Symbols>
-
-  <!-- Symbols for another spatium value -->
-  <Symbols spatium="15">    
-      ...
-      ...
-      ...
-  </Symbols>
 </Annotations>
 ```
 
