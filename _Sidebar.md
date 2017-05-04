@@ -1,14 +1,15 @@
 **Introduction**
 
 * [[Genesis]]
+* [[Global Workflow]]
 
-**Data Model**
+**Dataset Model**
 
 * [[Main Components]]
 * [[Images]]
 * [[Annotations]]
 
-**Data Production**
+**Dataset Production**
 
 * [[Manual Extraction]]
 * [[Synthetic Images]]
@@ -16,7 +17,7 @@
 * [[OMR Bootstrapping]]
 * [[Others]]
 
-**First Uses**
+**Training**
 
 * [[Symbols Contexts]]
 * [[Classifier Training]]
