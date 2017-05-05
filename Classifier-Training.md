@@ -1,6 +1,5 @@
 
-Without further investigation, we decided to use a Convolutional Neural Network (CNN) very similar
-to the one in use within Audiveris V5.
+We use a Convolutional Neural Network (CNN) very similar to the one in use within Audiveris V5.
 
 It is implemented on top of the Java library [DeepLearning4J][1], and consists in 6 layers:
 
@@ -11,9 +10,8 @@ It is implemented on top of the Java library [DeepLearning4J][1], and consists i
 5. DenseLayer
 6. OutputLayer
 
-We plugged the [DeepLearning4J Training UI][2] and watched the training of the network.
-
-Of course, on such a toy dataset, the network converged very quickly.
+We plug the [DeepLearning4J Training UI][2] so that we can monitor the training of the network via
+a browser window opened on http://localhost:9000
 
 [1]: https://deeplearning4j.org/
 [2]: https://deeplearning4j.org/visualization
