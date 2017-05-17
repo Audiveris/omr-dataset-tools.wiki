@@ -13,6 +13,11 @@ We use a specific XML format as described below.
 
 * **`version`** attribute provides a *"major.minor"* value, meant to cope with format evolutions.
 
+* **`complete`** attribute is an optional  boolean to indicate if all valid symbols are described
+in the Annotations structure.
+This impacts the potential generation of "none" symbols in the empty areas, because if `complete` 
+is absent or false, no "none" symbol can be generated (the so-called empty areas are not safe).
+
 * **`Source`** element provides information about how the annotations were built. 
 Right now, it is a free text element, for example: *"Musescore 2.06"*.
 * **`Page`** element gathers global page information:
@@ -40,6 +45,10 @@ Right now, it is a free text element, for example: *"Musescore 2.06"*.
         - **`y`** attribute for symbol top left ordinate,
         - **`w`** attribute for symbol width,
         - **`h`** attribute for symbol height.
+
+    Nota: a Symbol element can contain nested Symbol elements, to indicate a nesting relationship.
+    For example a `repeatSign` symbol is composed of 4 nested symbols:
+    2 `repeatDot` symbols + 1 `barlineSingle` symbol + 1 `barlineHeavy` symbol.
 
 ## Shape names
 
