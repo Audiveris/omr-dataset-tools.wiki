@@ -47,7 +47,7 @@ Right now, it is a free text element, for example: *"Musescore 2.06"*.
         - **`h`** attribute for symbol height.
 
     Nota: a Symbol element can contain nested Symbol elements, to indicate a nesting relationship.
-    For example a `repeatSign` symbol is composed of 4 nested symbols:
+    For example a `repeatRight` symbol is composed of 4 nested symbols:
     2 `repeatDot` symbols + 1 `barlineSingle` symbol + 1 `barlineHeavy` symbol.
 
 ## Shape names
