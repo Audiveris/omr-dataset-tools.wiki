@@ -48,7 +48,26 @@ Right now, it is a free text element, for example: *"Musescore 2.06"*.
 
     Nota: a Symbol element can contain nested Symbol elements, to indicate a nesting relationship.
     For example a `repeatRight` symbol is composed of 4 nested symbols:
-    2 `repeatDot` symbols + 1 `barlineSingle` symbol + 1 `barlineHeavy` symbol.
+    2 `repeatDot` symbols + 1 `barlineSingle` symbol + 1 `barlineHeavy` symbol. 
+    Such information could thus appear as the following fragment:
+
+```xml
+   <Symbol interline="14" shape="repeatRight">
+        <Bounds x="1705" y="2758" w="30" h="62"/>
+        <Symbol interline="14" shape="repeatDot">
+            <Bounds x="1705" y="2778" w="7" h="8"/>
+        </Symbol>
+        <Symbol interline="14" shape="repeatDot">
+            <Bounds x="1706" y="2794" w="7" h="7"/>
+        </Symbol>
+        <Symbol interline="14" shape="barlineSingle">
+            <Bounds x="1719" y="2758" w="3" h="62"/>
+        </Symbol>
+        <Symbol interline="14" shape="barlineHeavy">
+            <Bounds x="1725" y="2758" w="10" h="62"/>
+        </Symbol>
+    </Symbol>
+```
 
 ## Shape names
 
