@@ -11,7 +11,7 @@ MuseScore can select different fonts and thus produce outputs with slight variat
 For more details, see MuseScore organization on GitHub. 
 The branch dealing with this generation software is on https://github.com/musescore/MuseScore/tree/imeta
 
-ZHAW university uses a similar approach, starting from MuseScore data available in the community:
+**ZHAW** university uses a similar approach, starting from MuseScore data available in the community:
 
 * They run **Lilypond** software on MuseScore data, and thus use Lilypond own layout (which can 
 be somewhat different from MuseScore layout).
