@@ -15,7 +15,6 @@
 * [[Synthetic Images]]
 * [[Image Deterioration]]
 * [[OMR Bootstrapping]]
-* [[Others]]
 
 **Training**
 
