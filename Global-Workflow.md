@@ -30,13 +30,17 @@ rectangular size.
 There are 3 steps in this training task:
 
 1. **Features**
+    - Add one row into output `sheets.csv` file, whose format is: `sheetId, sheetPath`,
     - If needed, scale the original image to predefined interline,
-    - Generate some none symbols beside the valid symbols,
+    - Optionally, generate some none symbols beside the valid symbols,
     - Extract the pixels from each (valid or not) symbol window as a flat vector,
     - Store the vector and symbol index as one row of output file `features.csv`,
+    - Store meta-data as one row of `journal.csv`, whose format is: `row, sheetId, symbolId, 
+      interline, x, y, w, h, shapeId`,
     - Store mean values and standard deviations for pixels and symbol dimensions into corresponding 
-`xxx.norms` output files.
-    - Optionally, generate a control image, with valid symbol bounds and invalid locations.
+      `xxx.dat` output files,
+    - Optionally for visual inspection, generate a control image with valid symbol bounds and
+      invalid locations.
 
 2. **SubImages** (optional step, meant for visual checking)
     - For each row of `features.csv`, regenerate the corresponding sub-image.
@@ -44,16 +48,18 @@ There are 3 steps in this training task:
 3. **Training**
     - Allocate a new deep neural network (or reload it, if it already exists),
     - Read batches of vectors out of `features.csv`,
-    - Pre-process each vector to normalize pixel values,
+    - Pre-process each vector to normalize pixel values with `pixels.dat`,
     - Iterate training on batch,
-    - Finally store the network trained parameters into `cnn-model.zip`.
+    - Optionally for visual inspection, trace mistaken symbols back to their original data thanks
+      to meta-data found in `journal.csv` and `sheets.csv`,
+    - Finally store the network trained parameters into `img-model.zip`.
  
 ### Task #3. Using the trained classifier
 
 Once we have a trained classifier, we can use it within an OMR engine like Audiveris:
 
-* Reload the classifier from `cnn-model.zip`,
+* Reload the classifier from `img-model.zip`,
 * Take a  view, properly scaled on predefined interline value, of a music sheet,
-* Normalize its pixels by applying `pixels.norms` values from the training set,
+* Normalize its pixels by applying `pixels.dat` values from the training set,
 * For any given location, extract the vector of pixels out of fixed rectangular window,
 * And run the classifier on the vector, to get the most probable symbol(s) centered on the location.

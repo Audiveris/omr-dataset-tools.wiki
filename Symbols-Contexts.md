@@ -24,7 +24,7 @@ interline value.
 ## Generation of None symbols
 
 To fully train a classifier, the representative training set of symbols should contain both valid 
-symbols and non-valid symbols. The latter ones are named `None`-shape symbols.
+symbols and non-valid symbols. The latter ones are named `None` shape symbols.
 
 By construction, MuseScore provides only valid symbols, so we need to generate "artificial" `None`
 symbols.
