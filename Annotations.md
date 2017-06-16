@@ -162,5 +162,5 @@ We just ask that the SMuFL name be used if it already exists.
 ```
 
 
-[OmrShape]: https://github.com/Audiveris/omr-dataset-tools/blob/master/src/main/java/org/omrdataset/OmrShape.java
+[OmrShape]: https://github.com/Audiveris/omr-dataset-tools/blob/master/src/main/java/org/audiveris/omrdataset/api/OmrShape.java
 [SMuFL specifications]: https://w3c.github.io/smufl/gitbook/
