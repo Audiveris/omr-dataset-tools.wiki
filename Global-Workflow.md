@@ -38,7 +38,7 @@ There are 3 steps in this training task:
     - Store meta-data as one row of `journal.csv`, whose format is: `row, sheetId, symbolId, 
       interline, x, y, w, h, shapeId`,
     - Store mean values and standard deviations for pixels and symbol dimensions into corresponding 
-      `xxx.dat` output files,
+      `pixels.dat` and `dims.dat` output files,
     - Optionally for visual inspection, generate a control image with valid symbol bounds and
       invalid locations.
 
@@ -52,14 +52,14 @@ There are 3 steps in this training task:
     - Iterate training on batch,
     - Optionally for visual inspection, trace mistaken symbols back to their original data thanks
       to meta-data found in `journal.csv` and `sheets.csv`,
-    - Finally store the network trained parameters into `img-model.zip`.
+    - Finally store the network trained parameters with pixel normalizer into `img-classifier.zip`.
  
 ### Task #3. Using the trained classifier
 
 Once we have a trained classifier, we can use it within an OMR engine like Audiveris:
 
-* Reload the classifier from `img-model.zip`,
+* Reload the classifier and pixel normalizer from `img-classifier.zip`,
 * Take a  view, properly scaled on predefined interline value, of a music sheet,
-* Normalize its pixels by applying `pixels.dat` values from the training set,
+* Normalize its pixels by applying the pixel normalizer,
 * For any given location, extract the vector of pixels out of fixed rectangular window,
 * And run the classifier on the vector, to get the most probable symbol(s) centered on the location.
