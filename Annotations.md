@@ -30,23 +30,35 @@ Right now, it is a free text element, for example: *"Musescore 2.06"*.
         - **`w`** attribute for page width,  
         - **`h`** attribute for page height.
 * **`Symbol`** element exists for each symbol contained in the page:
-    - **`interline`** attribute provides the interline *integer* value of the related staff
+    - **`interline`** attribute provides the interline *float* value of the related staff
     (this is the vertical distance in pixels between two staff lines, from center to center).
     Interline value is mandatory to normalize the symbol.  
+    - **`id`** is an optional *integer* attribute that uniquely identifies the symbol instance in
+    the containing page (it allows to refer back to the symbol, typically to debug  classifier
+    training).   
     - **`shape`** attribute provides the name of the symbol shape, like **"`noteheadBlack`"** or 
     **"`accidentalNatural`"**.
-    The list of possible names is defined by [OmrShape][OmrShape] Java class.
-
-    * **`Bounds`** sub-element provides the symbol bounding box, a rectangle defined with respect
+    The list of possible names is defined by [OmrShape][OmrShape] Java class.   
+    - **`scale`** is an optional *float* attribute to provide a scaling value (generally 
+    significantly smaller than 1).
+    This allows to specify that the symbol at hand has a size significantly different (smaller) than
+    one would expect solely from shape and interline informations.
+    For certain shape families (clef, head, flag) this scale attribute can be used to indicate a
+    "small" variant of the shape.   
+    - **`Bounds`** sub-element provides the symbol bounding box, a rectangle defined with respect
     to origin chosen at page top-left corner point.
-    Bounds attributes are specified as *float* values with a **maximum** of 3 digits after the dot.
-    Such float values are needed to rescale symbol to some predefined interline value.
+    Bounds attributes are specified as *float* values to allow a precise symbol re-scaling to any
+    predefined interline value.   
         - **`x`** attribute for symbol top left abscissa,
         - **`y`** attribute for symbol top left ordinate,
         - **`w`** attribute for symbol width,
         - **`h`** attribute for symbol height.
 
-    Nota: a Symbol element can contain nested Symbol elements, to indicate a nesting relationship.
+    Note on float values: all float values (interline, scale, bounds) are defined with a
+    **maximum** of 3 digits after the dot.
+
+    Symbol nesting: a Symbol element can contain nested Symbol elements, to indicate a nesting
+    relationship.
     For example a `repeatRight` symbol is composed of 4 nested symbols:
     2 `repeatDot` symbols + 1 `barlineSingle` symbol + 1 `barlineHeavy` symbol. 
     Such information could thus appear as the following fragment:
